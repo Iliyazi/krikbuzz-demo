@@ -1,0 +1,407 @@
+/* Krikbuzz Live visual refresh. Existing markup and behaviour stay intact. */
+:root {
+  color-scheme: light;
+  --bg: #f3f1e9;
+  --card: #fffdf8;
+  --ink: #183229;
+  --mute: #707a70;
+  --line: #d9ded4;
+  --blue: #197552;
+  --gold: #efb36a;
+  --red: #c9494b;
+  --green: #19845c;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.wrap {
+  max-width: none;
+  margin-left: 252px;
+  padding: 0 30px 30px;
+}
+
+#side {
+  width: 252px;
+  padding: 23px 16px;
+  background: #153a30;
+  border-color: #2c5142;
+  box-shadow: 8px 0 30px rgba(20, 53, 41, .08);
+}
+
+#side > b {
+  color: #fffdf8;
+  font-size: 30px;
+}
+
+#side > b i,
+#title i {
+  color: #efb36a;
+}
+
+#side h3 {
+  color: #a6bcae;
+}
+
+#side button {
+  color: #d4e0d6;
+  border-radius: 12px;
+  transition: background .18s, color .18s, transform .18s;
+}
+
+#side button:hover {
+  color: #fffdf8;
+  background: #244d3e;
+}
+
+#side nav button[aria-pressed=true],
+#side nav button[aria-pressed=true]:hover {
+  color: #153a30;
+  background: #d9e9dd;
+}
+
+#comps button {
+  color: #b9cbbf;
+}
+
+.top {
+  min-height: 68px;
+  padding: 12px 2px;
+  background: rgba(243, 241, 233, .88);
+  border-color: var(--line);
+}
+
+#crumb {
+  color: var(--ink);
+}
+
+#search,
+input,
+select {
+  color: var(--ink);
+  background: #fffdf8;
+  border: 1px solid #d5dbd1;
+}
+
+input::placeholder {
+  color: #81897e;
+}
+
+button {
+  color: #fffdf8;
+  background: var(--blue);
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+#bell[aria-pressed=true] {
+  color: #30261d;
+  background: var(--gold);
+}
+
+#status {
+  color: var(--green);
+}
+
+#title {
+  margin: 25px 0 17px;
+}
+
+#title h2 {
+  color: #173b30;
+  font-size: clamp(36px, 4vw, 52px);
+  letter-spacing: -.035em;
+}
+
+#title p,
+.note,
+#info,
+#crease {
+  color: var(--mute);
+}
+
+.match {
+  border-color: #37634e;
+  background:
+    radial-gradient(circle at 48% 0%, rgba(74, 133, 93, .66), transparent 48%),
+    linear-gradient(130deg, #153e31 0%, #1b4a38 58%, #244d3d 100%);
+  box-shadow: 0 18px 36px rgba(22, 57, 42, .16);
+}
+
+.tag {
+  color: #dbe8dc;
+}
+
+.tag em {
+  color: #fff;
+  background: #c9494b;
+}
+
+.side {
+  color: #c4d4c8;
+}
+
+.side.on {
+  color: #fffdf8;
+}
+
+.badge {
+  background: radial-gradient(circle at 30% 25%, #7cb390, #285e43);
+  box-shadow: 0 7px 16px rgba(0, 0, 0, .2);
+}
+
+.badge.gold {
+  background: radial-gradient(circle at 30% 25%, #ffdaa0, #bf762d);
+}
+
+#team {
+  color: #f4c57e;
+}
+
+#score {
+  color: #f4c57e;
+  text-shadow: 0 2px 0 rgba(91, 54, 20, .35);
+}
+
+.side strong,
+.stats strong,
+.mini strong {
+  color: #fffdf8;
+}
+
+.stats {
+  color: #d0e0d3;
+  border-color: rgba(255, 255, 255, .2);
+}
+
+.mini div,
+section,
+#chase {
+  color: var(--ink);
+  background: var(--card);
+  border-color: var(--line);
+  box-shadow: 0 7px 20px rgba(35, 51, 39, .055);
+}
+
+.mini div {
+  color: var(--mute);
+}
+
+.mini strong,
+#chase strong {
+  color: var(--ink);
+}
+
+#over b {
+  color: #20372d;
+  background: radial-gradient(circle at 30% 25%, #fff, #d8e2d9);
+  box-shadow: 0 4px 9px rgba(10, 33, 22, .18);
+}
+
+#over b.big {
+  color: #412910;
+  background: radial-gradient(circle at 30% 25%, #ffe8ba, #e99a42);
+}
+
+#over b.w {
+  color: #fff;
+  background: radial-gradient(circle at 30% 25%, #ed9795, #b72f39);
+}
+
+#feed li {
+  color: #33453a;
+  border-color: #e8e9e0;
+}
+
+#feed li[data-r]::before {
+  color: #284336;
+  background: #e8eee6;
+}
+
+#feed li.big::before {
+  color: #3e2b14;
+  background: #efb36a;
+}
+
+#feed li.w::before {
+  color: #fff;
+  background: #c9494b;
+}
+
+#players .player {
+  color: var(--ink);
+  background: #f3f5ef;
+  border: 1px solid #e1e5dc;
+}
+
+#players .player .face {
+  background: #e4ebe2;
+}
+
+#chart i {
+  background: linear-gradient(#72ad83, #197552);
+}
+
+.overrow {
+  color: var(--ink);
+  border-color: #e8e9e0;
+}
+
+.overrow b {
+  color: var(--ink);
+  border-color: #d9ded4;
+  background: #f4f5ef;
+}
+
+.overrow b.big {
+  color: #fff;
+  background: #19845c;
+}
+
+.overrow b.w {
+  color: #fff;
+  background: #c9494b;
+}
+
+#result {
+  color: #8b5727;
+  background: #fff7e9;
+  border-color: #ecd9b9;
+}
+
+#login {
+  color: var(--ink);
+  background: var(--card);
+  border-color: var(--line);
+  box-shadow: 0 22px 60px rgba(30, 43, 33, .22);
+}
+
+#board li:first-child {
+  color: #98652e;
+}
+
+table th,
+table td {
+  color: var(--ink);
+  border-color: #e6e8df;
+}
+
+table th {
+  color: var(--mute);
+}
+
+#ship,
+#user {
+  color: var(--mute);
+}
+
+#msg {
+  color: #fff;
+  background: #244d3d;
+  box-shadow: 0 10px 30px rgba(12, 36, 25, .2);
+}
+
+progress {
+  accent-color: var(--green);
+}
+
+#compare polyline:first-of-type {
+  stroke: #197552 !important;
+}
+
+#compare polyline:nth-of-type(2) {
+  stroke: #cb7444 !important;
+}
+
+#compare text {
+  fill: #707a70;
+}
+
+#umpire {
+  background: #e8efe8 !important;
+  color: #244d3d !important;
+  border: 1px solid #cbdacc;
+}
+
+#umpire:not(.idle) {
+  color: #17392e !important;
+  background: #fffdf8 !important;
+}
+
+#umpire.wicket:not(.idle) {
+  color: #fff !important;
+  background: #c9494b !important;
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    margin: 0;
+    padding: 0 12px 24px;
+  }
+
+  #side {
+    position: sticky;
+    top: 0;
+    z-index: 8;
+    width: 100%;
+    padding: 8px 12px;
+    background: rgba(21, 58, 48, .97);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 7px 20px rgba(20, 53, 41, .14);
+  }
+
+  #side nav {
+    scrollbar-width: thin;
+  }
+
+  #side button {
+    min-height: 42px;
+  }
+
+  .top {
+    position: sticky;
+    top: 58px;
+    z-index: 6;
+    background: rgba(243, 241, 233, .95);
+    backdrop-filter: blur(14px);
+  }
+}
+
+@media (max-width: 600px) {
+  .wrap {
+    padding: 0 10px 22px;
+  }
+
+  #title {
+    margin-top: 17px;
+  }
+
+  #title h2 {
+    font-size: 34px;
+  }
+
+  .match {
+    border-radius: 16px;
+  }
+
+  .stats {
+    gap: 10px;
+  }
+
+  .mini div {
+    border-radius: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
